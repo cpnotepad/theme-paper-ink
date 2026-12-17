@@ -1,13 +1,9 @@
-# NotepadCP Plugin Template
+# Paper & Ink for NotepadCP
 
 [简体中文](README.zh-CN.md)
 
-Build themes, syntax highlighting and text commands with one NotepadCP plugin format.
+A paired editor theme: warm paper and blue-violet ink by day, slate and amber at night. Syntax colors stay legible on both the editor background and selected text.
 
-- [Combined example](example-notepadcp-plugin.json): a light/dark theme, syntax highlighting and a text command.
-- [Theme example](example-paired-theme.json): two palettes for the same theme.
-- [Rust/Wasm example](starter-wasm/examples/starter-wasm.json): a selection command that runs only after approval and explicit invocation.
+Install [paper-ink.notepadcp.json](paper-ink.notepadcp.json) with **Plugins → Plugin Management → Install JSON Manifest**. In **Settings → Preferences → Themes**, choose **Paper & Ink** for both appearances to switch with the system. This plugin only changes colors; no executable code is included.
 
-[Development and migration](docs/development.md) · [AI authoring skill](.agent/skills/notepadcp-plugin/SKILL.md)
-
-[MIT License](LICENSE) · [Licensing details](docs/licensing.md)
+[Palette, verification and development](docs/development.md) · [MIT license](LICENSE)

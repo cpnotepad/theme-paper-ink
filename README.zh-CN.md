@@ -1,13 +1,9 @@
-# NotepadCP 插件模板
+# Paper & Ink 纸墨主题
 
 [English](README.md)
 
-使用一种 NotepadCP 插件格式开发主题、语法高亮和文本命令。
+为 NotepadCP 提供一组浅深主题：浅色用暖纸底和蓝紫墨色，深色用石板底和琥珀点缀。语法颜色在正文和选区内都保持清晰。
 
-- [组合示例](example-notepadcp-plugin.json)：浅深主题、语法高亮和文本命令。
-- [主题示例](example-paired-theme.json)：同一个主题的两套配色。
-- [Rust/Wasm 示例](starter-wasm/examples/starter-wasm.json)：用户批准并主动调用后才运行的选区命令。
+通过「插件 → 插件管理 → 安装 JSON 清单」安装 [paper-ink.notepadcp.json](paper-ink.notepadcp.json)。在「设置 → 首选项 → 主题」的浅色和深色中均选择 **Paper & Ink**，即可随系统切换。本插件只提供配色，不包含可执行代码。
 
-[开发与移植](docs/development.md) · [AI 开发技能](.agent/skills/notepadcp-plugin/SKILL.md)
-
-[MIT 许可证](LICENSE) · [许可说明](docs/licensing.md)
+[配色、验证与开发](docs/development.md#中文) · [MIT 许可证](LICENSE)

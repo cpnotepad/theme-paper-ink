@@ -1,0 +1,43 @@
+{
+  "format": "notepadcp-plugin",
+  "id": "notepadcp-paper-ink",
+  "name": "Paper & Ink",
+  "version": "1.0.0",
+  "permissions": [
+    "themes"
+  ],
+  "themes": [
+    {
+      "id": "paper-ink",
+      "name": "Paper & Ink",
+      "light": {
+        "background": 16249574,
+        "foreground": 2696479,
+        "selection": 14738927,
+        "gutter_background": 15525077,
+        "gutter_foreground": 5984576,
+        "caret": 2702440,
+        "keyword": 4799873,
+        "comment": 5265991,
+        "string": 2250303,
+        "number": 8402722,
+        "markup": 2444660,
+        "accent": 3690377
+      },
+      "dark": {
+        "background": 1646121,
+        "foreground": 15788506,
+        "selection": 3160399,
+        "gutter_background": 1382690,
+        "gutter_foreground": 11119797,
+        "caret": 16764809,
+        "keyword": 13875957,
+        "comment": 11122591,
+        "string": 11851172,
+        "number": 15840142,
+        "markup": 11127794,
+        "accent": 15187584
+      }
+    }
+  ]
+}

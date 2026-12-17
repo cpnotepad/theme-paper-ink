@@ -1,81 +1,27 @@
-# NotepadCP plugin development
+# Paper & Ink development
 
-## Choose a starter
+This repository started from [NotepadCP's plugin template](https://github.com/notepadcp/plugin-template) at `c1fc6bf61f63cd6ffea020b6926159272ad374dd`. The manifest is independently usable with the current NotepadCP plugin format. It declares only `themes`; it does not run commands or request file or network access.
 
-- [Combined manifest](../example-notepadcp-plugin.json) and [sample text](../example.samplecfg): install, select **Sample**, open the sample, and try **Wrap in bold**.
-- [Theme only](../example-paired-theme.json): select both palettes of the same theme and test switching between them.
-- [Portable selection command](../starter-wasm/src/lib.rs) and [installable example](../starter-wasm/examples/starter-wasm.json): uppercase ASCII letters without changing non-ASCII text.
+| Surface | Paper | Ink |
+|---|---|---|
+| Editor | `#F7F2E6` | `#191E29` |
+| Editor text | `#29251F` | `#F0E9DA` |
+| Selection | `#E0E5EF` | `#30394F` |
+| Gutter | `#ECE4D5` | `#151922` |
+| Accent | `#384F89` | `#E7BE80` |
 
-Use one UTF-8 JSON manifest with `format: "notepadcp-plugin"`. Keep IDs stable
-and use only permissions corresponding to contributions. A plugin can combine
-palettes, lexical rules, declarative actions and Wasm commands. The
-[authoring skill](../.agent/skills/notepadcp-plugin/SKILL.md) documents the exact
-fields, limits and checks. Compatibility with older preview manifests is not
-maintained before the first stable release. Rebuild using this template; the
-host does not rewrite or delete older manifests.
+The foreground, caret and all five syntax roles have a contrast ratio of at least 4.5:1 against both the editor background and selection. Gutter text also clears 4.5:1 against its own background. These are palette-level checks, not a claim about the accessibility of the host application.
 
-For isolated testing, set `NOTEPADCP_CONFIG_DIR` to an empty absolute path and
-launch a new editor process. Use **Plugins Admin → Install JSON manifest**
-and inspect the capabilities. To replace a plugin, uninstall the old manifest
-first. Keep original source and working documents outside the test profile.
+- Check the manifest and palette: `python3 -m unittest discover -s tests -v`.
+- Test the real host on an isolated copy: `bash scripts/check-host.sh /path/to/notepadcp ef7c5ee3d41613d4ad28d2a1a9acf60183385f9a`. This uses the host's CPUI offscreen tests, not native Windows UI. To save test screenshots, set `NCP_TEST_OUTPUT` to an absolute directory.
+- Try the visual sample in [palette-sample.rs](../samples/palette-sample.rs). Select different text and check gutter legibility in both modes. The editor might render some roles differently, depending on the document language and highlighting rules.
 
-## Build the exact portable sample
+Offscreen captures from NotepadCP 0.2.6: [Paper / Light](../samples/previews/paper-ink-light.png) · [Ink / Dark](../samples/previews/paper-ink-dark.png).
 
-From the repository root, with Rustup and Python 3 available:
+See [licensing](licensing.md) for scope.
 
-```sh
-cd starter-wasm
-cargo build --locked --release --target wasm32-unknown-unknown
-python3 package.py target/wasm32-unknown-unknown/release/notepadcp_wasm_starter.wasm starter-local.json
-```
+## 中文
 
-The toolchain file pins Rust 1.100.1, and the checked-in Cargo configuration pins
-the 64 KiB guest stack. The sample has no crate dependencies. No network is needed
-after installing the compiler and target. The packager refuses to overwrite a
-file. Compare the resulting module and manifest with
-[SHA256SUMS](../starter-wasm/examples/SHA256SUMS). A different compiler or linker
-configuration may produce different bytes and requires its own review. Do not
-use a WASI target.
+本项目从当前 NotepadCP 插件模板创建。浅深配色的正文、插入光标和五类语法颜色在编辑器背景及选中背景上的对比度均不低于 4.5:1，行号与行号栏背景也通过同一门槛。该结果只针对配色，不等于整套宿主的无障碍验收。
 
-Install the included JSON or the file you built. Approve the exact fingerprint.
-Select `hello 世界` and run **Uppercase ASCII**; expect `HELLO 世界`. Undo once,
-disable and confirm the command disappears; re-enable, restart and check that
-the approved artifact still runs.
-
-Copy a test manifest that includes Wasm into an isolated profile without
-installing it from the UI. Before exact approval, none of its contributions
-should activate. Change only the whitespace of an authorized copy with the
-editor closed; after restart it must require review again. The editor uses
-BLAKE3 for exact-byte approval, distinct from the downloadable SHA-256 sums.
-
-## Port a Notepad++ plugin
-
-1. Extract the pure transformation; do not carry over DLL glue, Win32 handles
-   or SDK headers. Only port code you have permission to redistribute.
-2. Replace `getFuncsArray` with JSON command IDs, display names and exports.
-   Replace `SCI_GETSELTEXT` and `SCI_REPLACESEL` with a supplied UTF-8 buffer
-   and the returned output length. The host handles Undo and shortcuts.
-3. In the Rust starter, customize `src/lib.rs`. Keep the handler signature,
-   replace the manifest and command IDs with your own and choose a text
-   approach that respects UTF-8. Use a fixed declarative action when it suffices.
-4. Express supported highlighters and themes as data in the same manifest, or
-   separate projects if they are useful independently. Neither requires Wasm
-   on its own. No DLL hooks, file notifications, extension settings API,
-   docking panel, native lexer, I/O or unattended tasks are available.
-
-See the [Notepad++ developer guide](https://npp-user-manual.org/docs/plugins/#how-to-develop-a-plugin)
-and [message reference](https://npp-user-manual.org/docs/plugin-communication/)
-for the source API. This starter contains no Notepad++ code. For syntax data,
-see [Notepad++ UDL import](import-udl.md). See [Licensing](licensing.md) for
-historical and third-party notices.
-
-## Wasm contract
-
-The guest has no imports or start function. Only after explicit invocation
-does it receive the UTF-8 selection in fresh memory. The result is a validated
-in-place length; a negative value declines. Invalid ranges, UTF-8 or results
-that exceed resource limits leave the document unchanged. A module is only
-included when one or more commands use `"op": "wasm"`. The host does not grant
-file, network, process, clipboard or other document access, and invokes no
-background callbacks. The [authoring skill](../.agent/skills/notepadcp-plugin/SKILL.md)
-lists the exact exports and resource limits.
+用 `python3 -m unittest discover -s tests -v` 校验。上述宿主脚本使用隔离配置与 CPUI 离屏运行，不会修改当前编辑器配置，也不代表 Windows 真机测试。可打开上面的 Rust 示例文件查看实际渲染。
