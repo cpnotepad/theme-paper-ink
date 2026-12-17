@@ -1,0 +1,42 @@
+name: Template checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  templates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Test UDL conversion, licensing and sample checksums
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s tests -v
+      - name: Install the pinned Rust toolchain and Wasm target
+        working-directory: starter-wasm
+        run: |
+          set -euo pipefail
+          toolchain=$(python3 -c 'import tomllib; print(tomllib.load(open("rust-toolchain.toml", "rb"))["toolchain"]["channel"])')
+          [[ "$toolchain" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          rustup toolchain install "$toolchain" --profile minimal --target wasm32-unknown-unknown --no-self-update
+      - name: Rebuild and compare the exact fixture offline
+        working-directory: starter-wasm
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d "$RUNNER_TEMP/notepadcp-template.XXXXXX")
+          export CARGO_TARGET_DIR="$work/target"
+          cargo test --locked --offline
+          cargo build --locked --offline --release --target wasm32-unknown-unknown
+          wasm="$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/notepadcp_wasm_starter.wasm"
+          python3 package.py "$wasm" "$work/starter.json"
+          cmp examples/starter-wasm.json "$work/starter.json"
+          sha256sum -c <(sed "s@  notepadcp_wasm_starter.wasm@  $wasm@" examples/SHA256SUMS)

@@ -1,0 +1,4 @@
+# Install the example plugin first.
+setting greeting "你好，NotepadCP"
+setting retries 3
+enabled

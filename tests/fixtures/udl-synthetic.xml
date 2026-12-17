@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <UserLang name="Fixture Config" ext="fixturecfg .FixtureConf" udlVersion="2.1">
+    <Settings><Global caseIgnored="yes" forcePureLC="0"/><Prefix Keywords2="yes"/></Settings>
+    <KeywordLists>
+      <Keywords name="Keywords1">Enabled Disabled Setting $flag</Keywords>
+      <Keywords name="Keywords2">prefix</Keywords>
+      <Keywords name="Comments">00// 00# 01 02((EOL)) 03/* 04*/</Keywords>
+      <Keywords name="Delimiters">00&quot; 01\ 02&quot; 03&lt; 04 05&gt;</Keywords>
+      <Keywords name="Operators1">= +</Keywords>
+      <Keywords name="Numbers, prefix1">0x</Keywords>
+    </KeywordLists>
+    <Styles><WordsStyle name="KEYWORDS1" fgColor="0000AA" nesting="0"/></Styles>
+  </UserLang>
+  <UserLang name="中文配置" ext="fixturezh" udlVersion="2.1">
+    <Settings><Global caseIgnored="no"/></Settings>
+    <KeywordLists>
+      <Keywords name="Keywords1">启用 禁用 设置</Keywords>
+      <Keywords name="Comments">00# 01 02 03 04</Keywords>
+      <Keywords name="Delimiters">00&apos; 01\ 02&apos;</Keywords>
+    </KeywordLists>
+  </UserLang>
+</NotepadPlus>
