@@ -1,6 +1,6 @@
 # Paper & Ink development
 
-This repository started from [NotepadCP's plugin template](https://github.com/notepadcp/plugin-template) at `c1fc6bf61f63cd6ffea020b6926159272ad374dd`. The manifest is independently usable with the current NotepadCP plugin format. It declares only `themes`; it does not run commands or request file or network access.
+This repository started from [NotepadCP's plugin template](https://github.com/cpnotepad/plugin-template) at `c1fc6bf61f63cd6ffea020b6926159272ad374dd`. The manifest is independently usable with the current NotepadCP plugin format. It declares only `themes`; it does not run commands or request file or network access.
 
 | Surface | Paper | Ink |
 |---|---|---|
